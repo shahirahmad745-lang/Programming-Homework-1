@@ -1,0 +1,718 @@
+Programming Homework – Chapter 4 (Checkpoints 4.2–4.6)
+
+4.2 Mathematical Functions
+
+4.2.1 Evaluate the following method calls:
+
+(a) "Math.sqrt(4)"
+
+Answer: "2.0"
+
+(b) "Math.sin(2 * Math.PI)"
+
+Answer: "0.0" (approximately)
+
+(c) "Math.cos(2 * Math.PI)"
+
+Answer: "1.0" (approximately)
+
+(d) "Math.pow(2, 2)"
+
+Answer: "4.0"
+
+(e) "Math.log(Math.E)"
+
+Answer: "1.0"
+
+(f) "Math.exp(1)"
+
+Answer: "2.718281828459045"
+
+(g) "Math.max(2, Math.min(3, 4))"
+
+Answer: "3"
+
+(h) "Math.rint(-2.5)"
+
+Answer: "-2.0"
+
+(i) "Math.ceil(-2.5)"
+
+Answer: "-2.0"
+
+(j) "Math.floor(-2.5)"
+
+Answer: "-3.0"
+
+(k) "Math.round(-2.5f)"
+
+Answer: "-2"
+
+(l) "Math.round(-2.5)"
+
+Answer: "-2"
+
+(m) "Math.rint(2.5)"
+
+Answer: "2.0"
+
+(n) "Math.ceil(2.5)"
+
+Answer: "3.0"
+
+(o) "Math.floor(2.5)"
+
+Answer: "2.0"
+
+(p) "Math.round(2.5f)"
+
+Answer: "3"
+
+(q) "Math.round(2.5)"
+
+Answer: "3"
+
+(r) "Math.round(Math.abs(-2.5))"
+
+Answer: "3"
+
+4.2.2 True or false?
+
+True. The argument for trigonometric methods is an angle in radians.
+
+4.2.3 Write a statement that converts 47 degrees to radians and assigns the result to a variable.
+
+double radians = Math.toRadians(47);
+
+4.2.4 Write a statement that converts PI / 7 to an angle in degrees and assigns the result to a variable.
+
+double degrees = Math.toDegrees(Math.PI / 7);
+
+4.2.5 Write the expressions.
+
+(a) Random integer between 34 and 55:
+
+(int)(Math.random() * 22) + 34
+
+(b) Random integer between 0 and 999:
+
+(int)(Math.random() * 1000)
+
+(c) Random number between 5.5 and 55.5:
+
+Math.random() * 50 + 5.5
+
+4.2.6 Why does the Math class not need to be imported?
+
+The Math class is in the java.lang package. Java automatically imports this package, so no explicit import statement is necessary.
+
+4.2.7 Evaluate the following:
+
+(a) "Math.log(Math.exp(5.5))"
+
+Answer: "5.5"
+
+(b) "Math.exp(Math.log(5.5))"
+
+Answer: "5.5"
+
+(c) "Math.asin(Math.sin(Math.PI / 6))"
+
+Answer: "0.5235987756" (approximately)
+
+(d) "Math.sin(Math.asin(Math.PI / 6))"
+
+Answer: "0.5235987756" (approximately)
+
+---
+
+4.3 Characters and Character Operations
+
+4.3.1 Which of the following are correct literals for characters?
+
+- "'1'" — Correct
+- "'\u345dE'" — Incorrect
+- "'\u3fFa'" — Correct
+- "'\b'" — Correct
+- "'\t'" — Correct
+
+4.3.2 How do you display the characters \ and "?
+
+System.out.println("\\");
+System.out.println("\"");
+
+4.3.3 Use print statements to find out the ASCII codes and characters.
+
+(a) Find the ASCII codes for '1', 'A', 'B', 'a', and 'b'.
+
+System.out.println((int)'1');
+System.out.println((int)'A');
+System.out.println((int)'B');
+System.out.println((int)'a');
+System.out.println((int)'b');
+
+Output:
+
+49
+65
+66
+97
+98
+
+(b) Find the characters for decimal codes 40, 59, 79, 85, and 90.
+
+System.out.println((char)40);
+System.out.println((char)59);
+System.out.println((char)79);
+System.out.println((char)85);
+System.out.println((char)90);
+
+Output:
+
+(
+;
+O
+U
+Z
+
+(c) Find the characters for hexadecimal codes 40, 5A, 71, 72, and 7A.
+
+System.out.println((char)0x40);
+System.out.println((char)0x5A);
+System.out.println((char)0x71);
+System.out.println((char)0x72);
+System.out.println((char)0x7A);
+
+Output:
+
+@
+Z
+q
+r
+z
+
+4.3.4 Evaluate the following:
+
+(a)
+
+int i = '1';
+
+Answer: "49"
+
+(b)
+
+int j = '1' + '2' * ('4' - '3') + 'b' / 'a';
+
+Calculation:
+
+49 + 50 * (52 - 51) + 98 / 97
+49 + 50 * 1 + 1
+49 + 50 + 1
+100
+
+Answer: "100"
+
+(c)
+
+int k = 'a';
+
+Answer: "97"
+
+(d)
+
+char c = 90;
+
+Answer: "'Z'"
+
+4.3.5 Can the following conversions involving casting be allowed? If so, find the converted result.
+
+(a)
+
+char c = 'A';
+int i = (int)c;
+
+Answer: "65"
+
+(b)
+
+float f = 1000.34f;
+int i = (int)f;
+
+Answer: "1000"
+
+(c)
+
+double d = 1000.34;
+int i = (int)d;
+
+Answer: "1000"
+
+(d)
+
+int i = 97;
+char c = (char)i;
+
+Answer: "'a'"
+
+4.3.6 Show the output of the following program:
+
+public class Test {
+    public static void main(String[] args) {
+        char x = 'a';
+        char y = 'c';
+        System.out.println(++x);
+        System.out.println(y++);
+        System.out.println(x - y);
+    }
+}
+
+Output:
+
+b
+c
+-1
+
+4.3.7 Write the code that generates a random lowercase letter.
+
+char letter = (char)('a' + Math.random() * 26);
+
+4.3.8 Show the output of the following statements:
+
+System.out.println('a' < 'b');
+System.out.println('a' <= 'A');
+System.out.println('a' > 'b');
+System.out.println('a' >= 'A');
+System.out.println('a' == 'a');
+System.out.println('a' != 'b');
+
+Output:
+
+true
+false
+false
+true
+true
+true
+
+---
+
+4.4 Strings
+
+4.4.1 Evaluate the following expressions.
+
+Given:
+
+String s1 = "Welcome to Java";
+String s2 = "Programming is fun";
+String s3 = "Welcome to Java";
+
+(a) "s1 == s2"
+
+Answer: "false"
+
+(b) "s2 == s3"
+
+Answer: "false"
+
+(c) "s1.equals(s2)"
+
+Answer: "false"
+
+(d) "s1.equals(s3)"
+
+Answer: "true"
+
+(e) "s1.compareTo(s2)"
+
+Answer: "7"
+
+(f) "s2.compareTo(s3)"
+
+Answer: "-7"
+
+(g) "s2.compareTo(s2)"
+
+Answer: "0"
+
+(h) "s1.charAt(0)"
+
+Answer: "'W'"
+
+(i) "s1.indexOf('j')"
+
+Answer: "-1"
+
+(j) "s1.indexOf("to")"
+
+Answer: "8"
+
+(k) "s1.lastIndexOf('a')"
+
+Answer: "14"
+
+(l) "s1.lastIndexOf("o", 15)"
+
+Answer: "9"
+
+(m) "s1.length()"
+
+Answer: "15"
+
+(n) "s1.substring(5)"
+
+Answer: ""me to Java""
+
+(o) "s1.substring(5, 11)"
+
+Answer: ""me to ""
+
+(p) "s1.startsWith("Wel")"
+
+Answer: "true"
+
+(q) "s1.endsWith("Java")"
+
+Answer: "true"
+
+(r) "s1.toLowerCase()"
+
+Answer: ""welcome to java""
+
+(s) "s1.toUpperCase()"
+
+Answer: ""WELCOME TO JAVA""
+
+(t) "s1.concat(s2)"
+
+Answer: ""Welcome to JavaProgramming is fun""
+
+(u) "s1.contains(s2)"
+
+Answer: "false"
+
+(v) ""\t Wel \t".trim()"
+
+Answer: ""Wel""
+
+4.4.2 Suppose s1 and s2 are two strings. Which statements or expressions are incorrect?
+
+Given:
+
+String s1 = "Welcome to Java";
+String s2 = "Programming is fun";
+
+(a)
+
+String s = "Welcome to Java";
+
+Correct.
+
+(b)
+
+String s3 = s1 + s2;
+
+Correct.
+
+(c)
+
+s3 = s1 - s2;
+
+Incorrect. The subtraction operator cannot be used to subtract strings.
+
+(d)
+
+s1 == s2;
+
+Correct expression. It compares references, not string contents.
+
+(e)
+
+s1 >= s2;
+
+Incorrect. Relational operators such as >= cannot be used to compare strings.
+
+(f)
+
+s1.compareTo(s2);
+
+Correct.
+
+(g)
+
+int i = s1.length();
+
+Correct.
+
+(h)
+
+char c = s1(0);
+
+Incorrect. Use "s1.charAt(0)".
+
+(i)
+
+char c = s1.charAt(s1.length());
+
+Incorrect. The index is out of range. The last valid index is "s1.length() - 1".
+
+4.4.3 Show the output of the following statements:
+
+System.out.println("1" + 1);
+System.out.println('1' + 1);
+System.out.println("1" + 1 + 1);
+System.out.println("1" + (1 + 1));
+System.out.println('1' + 1 + 1);
+
+Output:
+
+11
+50
+111
+12
+51
+
+4.4.4 Evaluate the following expressions:
+
+(a)
+
+1 + "Welcome " + 1 + 1
+
+Answer:
+
+1Welcome 11
+
+(b)
+
+1 + "Welcome " + (1 + 1)
+
+Answer:
+
+1Welcome 2
+
+(c)
+
+1 + "Welcome " + ('\u0001' + 1)
+
+Answer:
+
+1Welcome 2
+
+(d)
+
+1 + "Welcome " + 'a' + 1
+
+Answer:
+
+1Welcome a1
+
+4.4.5 Let s1 be " Welcome " and s2 be " welcome ". Write the code for the following statements:
+
+(a) Check whether s1 is equal to s2 and assign the result to a Boolean variable isEqual.
+
+boolean isEqual = s1.equals(s2);
+
+(b) Check whether s1 is equal to s2, ignoring case.
+
+boolean isEqual = s1.equalsIgnoreCase(s2);
+
+(c) Compare s1 with s2 and assign the result to an int variable x.
+
+int x = s1.compareTo(s2);
+
+(d) Compare s1 with s2, ignoring case.
+
+int x = s1.compareToIgnoreCase(s2);
+
+(e) Check whether s1 has the prefix AAA.
+
+boolean b = s1.startsWith("AAA");
+
+(f) Check whether s1 has the suffix AAA.
+
+boolean b = s1.endsWith("AAA");
+
+(g) Assign the length of s1 to an int variable x.
+
+int x = s1.length();
+
+(h) Assign the first character of s1 to a char variable x.
+
+char x = s1.charAt(0);
+
+(i) Create a new string s3 that combines s1 with s2.
+
+String s3 = s1 + s2;
+
+(j) Create a substring of s1 starting from index 1.
+
+String s3 = s1.substring(1);
+
+(k) Create a substring of s1 from index 1 to index 4.
+
+String s3 = s1.substring(1, 4);
+
+(l) Create a new string s3 that converts s1 to lowercase.
+
+String s3 = s1.toLowerCase();
+
+(m) Create a new string s3 that converts s1 to uppercase.
+
+String s3 = s1.toUpperCase();
+
+(n) Create a new string s3 that trims whitespaces on both ends of s1.
+
+String s3 = s1.trim();
+
+(o) Assign the index of the first occurrence of the character e in s1 to an int variable x.
+
+int x = s1.indexOf('e');
+
+(p) Assign the index of the last occurrence of the string abc in s1 to an int variable x.
+
+int x = s1.lastIndexOf("abc");
+
+4.4.6 Write one statement to return the number of digits in an integer i.
+
+int digits = (i == 0) ? 1 : (int)(Math.log10(Math.abs((double)i)) + 1);
+
+4.4.7 Write one statement to return the number of digits in a double value d.
+
+int digits = String.valueOf(d).replace(".", "").replace("-", "").length();
+
+---
+
+4.5 Programming Exercises
+
+4.5.1 GuessBirthday.java
+
+If you run Listing 4.3 GuessBirthday.java with input 1 for Set1, Set3, and Set4 and 0 for Set2 and Set5, the birthday is:
+
+Answer: "13"
+
+4.5.2 Revise the code to display lowercase b instead of uppercase B.
+
+Use the original lowercase letter for display and a separate uppercase letter for calculating the position.
+
+For example, the program should display:
+
+b is 11
+
+4.5.3 What would be wrong if lines 6 and 7 in Listing 4.5 were replaced by the following code?
+
+String lottery = "" + (int)(Math.random() * 100);
+
+Answer: The code generates a random integer between 0 and 99, but it may produce a number with only one digit. Therefore, it does not always produce a two-digit lottery number. For example, it may produce 7 instead of 07.
+
+---
+
+4.6 Formatting Output
+
+4.6.1 What are the format specifiers for outputting a Boolean value, a character, a decimal integer, a floating-point number, and a string?
+
+- Boolean: "%b"
+- Character: "%c"
+- Decimal integer: "%d"
+- Floating-point number: "%f"
+- String: "%s"
+
+4.6.2 What is wrong in the following statements?
+
+(a)
+
+System.out.printf("%5d %d", 1, 2, 3);
+
+There are three arguments but only two format specifiers. The third argument is unused.
+
+(b)
+
+System.out.printf("%5d %f", 1);
+
+There are two format specifiers but only one argument. The "%f" specifier requires a floating-point argument.
+
+(c)
+
+System.out.printf("%5d %f", 1, 2);
+
+The second argument is an integer, but "%f" requires a floating-point argument.
+
+(d)
+
+System.out.printf("%.2f\n%0.3f\n", 1.23456, 2.34);
+
+The "%0.3f" format specifier is incorrect because the zero flag requires a field width. Use "%.3f".
+
+Correct statement:
+
+System.out.printf("%.2f\n%.3f\n", 1.23456, 2.34);
+
+(e)
+
+System.out.printf("%08s\n", "Java");
+
+The zero flag is not allowed with the string format specifier "%s".
+
+4.6.3 Show the output of the following statements:
+
+(a)
+
+System.out.printf("amount is %f %e\n", 32.32, 32.32);
+
+Output:
+
+amount is 32.320000 3.232000e+01
+
+(b)
+
+System.out.printf("amount is %5.2f%% %5.4e\n", 32.327, 32.32);
+
+Output:
+
+amount is 32.33% 3.2320e+01
+
+(c)
+
+System.out.printf("%6b\n", (1 > 2));
+
+Output:
+
+ false
+
+(d)
+
+System.out.printf("%6s\n", "Java");
+
+Output:
+
+  Java
+
+(e)
+
+System.out.printf("%-6b%s\n", (1 > 2), "Java");
+
+Output:
+
+false Java
+
+(f)
+
+System.out.printf("%6b%-8s\n", (1 > 2), "Java");
+
+Output:
+
+ falseJava    
+
+(g)
+
+System.out.printf("%,5d %,6.1f\n", 312342, 315562.932);
+
+Output:
+
+312,342 315,562.9
+
+(h)
+
+System.out.printf("%05d %06.1f\n", 32, 32.32);
+
+Output:
+
+00032 0032.3
