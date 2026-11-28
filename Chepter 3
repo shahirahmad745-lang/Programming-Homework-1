@@ -1,0 +1,223 @@
+Programming Homework --- Chapter 3: Selections
+Checkpoint Answers
+3.2 Relational Operators
+3.2.1 The six relational operators: - > Greater than - >= Greater than or equal to - < Less than - <= Less than or equal to - == Equal to - != Not equal to
+3.2.2 Given x = 1: | Expression | Result | |---|---| | (x > 0) | true | | (x < 0) | false | | (x != 0) | true | | (x >= 0) | true | | (x != 1) | false |
+3.2.3 Java does not allow casting between boolean and numeric types such as int. Both i = (int)b; and boolean b = (boolean)i; are illegal. Example:
+public class Test {
+    public static void main(String[] args) {
+        boolean b = true;
+        int i = 1;
+        // i = (int)b;       // Illegal
+        // b = (boolean)i;    // Illegal
+    }
+}
+3.3 The if Statement
+3.3.1
+if (y > 0)
+    x = 1;
+3.3.2
+if (score > 90)
+    pay = pay * 1.03;
+3.3.3 The condition must be enclosed in parentheses.
+if (radius >= 0) {
+    area = radius * radius * PI;
+    System.out.println("The area for the circle of " +
+        " radius " + radius + " is " + area);
+}
+3.4 The if-else Statement
+3.4.1
+if (score > 90)
+    pay = pay * 1.03;
+else
+    pay = pay * 1.01;
+3.4.2 (a) If number = 30:
+30 is even.
+30 is odd
+If number = 35:
+35 is odd
+The second println is outside the if, so it always executes.
+(b) If number = 30:
+30 is even.
+If number = 35:
+35 is odd
+3.5 Nested if Statements
+3.5.1 Code:
+if (x > 2) {
+    if (y > 2) {
+        z = x + y;
+        System.out.println("z is " + z);
+    }
+}
+else
+    System.out.println("x is " + x);
+x = 3, y = 2: No output.
+x = 3, y = 4: z is 7
+x = 2, y = 2: x is 2
+Flowchart:
+flowchart TD
+ A([Start]) --> B{x > 2?}
+ B -- Yes --> C{y > 2?}
+ C -- Yes --> D[z = x + y]
+ D --> E[Print z]
+ C -- No --> F([End])
+ B -- No --> G[Print x]
+ G --> F
+ E --> F
+3.5.2
+if (x > 2)
+    if (y > 2) {
+        int z = x + y;
+        System.out.println("z is " + z);
+    }
+    else
+        System.out.println("x is " + x);
+x = 2, y = 3: No output.
+x = 3, y = 2: x is 3
+x = 3, y = 3: z is 6
+3.5.3 The conditions are in the wrong order. A score of 60 or higher always matches first, so higher grades are never reached. Correct:
+if (score >= 90)
+    System.out.println("A");
+else if (score >= 80)
+    System.out.println("B");
+else if (score >= 70)
+    System.out.println("C");
+else if (score >= 60)
+    System.out.println("D");
+else
+    System.out.println("F");
+3.6 Common Errors in if Statements
+3.6.1 (b) and (c) are equivalent in logic because indentation does not change else association. (a) differs because its else belongs to the outer if. (d) differs because its else belongs to the inner if and is inside the outer block. (a) and (d) show their structure more clearly through indentation.
+3.6.2
+newLine = (count % 10 == 0);
+3.6.3 Both statements are correct for the age limit of 16. (b) is better because the mutually exclusive alternatives use if-else. (a)
+if (age < 16)
+    System.out.println("Cannot get a driver's license");
+if (age >= 16)
+    System.out.println("Can get a driver's license");
+(b)
+if (age < 16)
+    System.out.println("Cannot get a driver's license");
+else
+    System.out.println("Can get a driver's license");
+3.6.4 (a) Two independent if statements: - number 14: 14 is even - number 15: 15 is multiple of 5 - number 30:
+30 is even
+30 is multiple of 5
+(b) if-else if: - number 14: 14 is even - number 15: 15 is multiple of 5 - number 30: 30 is even
+3.7 Generating Random Numbers
+3.7.1 Possible values: 0.5, 0.0, and 0.234. Math.random() returns a value from 0.0 (inclusive) to 1.0 (exclusive).
+3.7.2 (a) 0 to 20:
+int i = (int)(Math.random() * 21);
+(b) 10 to 20:
+int i = 10 + (int)(Math.random() * 11);
+(c) 10 to 50:
+int i = 10 + (int)(Math.random() * 41);
+(d) Random 0 or 1:
+(int)(Math.random() * 2)
+3.10 Boolean Expressions
+3.10.1 Given x = 1: | Expression | Result | |---|---| | (true) && (3 > 4) | false | | !(x > 0) && (x > 0) | false | | (x > 0) || (x < 0) | true | | (x != 0) || (x == 0) | true | | (x >= 0) || (x < 0) | true | | (x != 1) == !(x == 1) | true |
+3.10.2 (a)
+num >= 1 && num <= 100
+(b)
+(num >= 1 && num <= 100) || num < 0
+3.10.3 Interpreting the distorted symbols as: (a) x - 5 < 4.5
+x - 5 < 4.5
+(b) x - 5 > 4.5
+x - 5 > 4.5
+3.10.4 | Expression | Legal? | Reason | |---|---|---| | x > y > 0 | No | Cannot chain relational comparisons | | x = y && y | No | && needs Boolean operands | | x /= y | Yes | Valid compound assignment | | x or y | No | Not a Java operator | | x and y | No | Not a Java operator | | (x != 0) || (x = 0) | No | Assignment expression here is int, not boolean |
+3.10.5 Yes. Both expressions test whether an integer is divisible by 6. (a) x % 2 == 0 && x % 3 == 0 (b) x % 6 == 0
+3.10.6 | x | Result | |---|---| | 45 | false | | 67 | true | | 101 | false |
+3.10.7 Input: 2 3 6
+(x < y && y < z) is true
+(x < y || y < z) is true
+!(x < y) is false
+(x + y < z) is true
+(x + y > z) is false
+3.10.8
+age > 13 && age < 18
+3.10.9
+weight > 50 || height > 60
+3.10.10
+weight > 50 && height > 60
+3.10.11
+(weight > 50) ^ (height > 60)
+3.11 Leap Year
+3.11.1 February has 29 days in a leap year. Of the given years: - 500: No - 1000: No - 2000: Yes - 2016: Yes - 2020: Yes
+A leap year is divisible by 4, except century years must be divisible by 400.
+3.13 The switch Statement
+3.13.1 Switch supports byte, short, char, int, enum, String, and their supported wrapper types. Without break, execution continues into subsequent cases until a break or the switch ends. A switch can often be rewritten as if-else and vice versa when conditions are suitable. Advantages: clarity, organization, and convenient handling of multiple fixed alternatives.
+3.13.2 Given x = 3, y = 3, x + 3 equals 6. Case 6 sets y = 1, then falls through to default, adding 1. Final y = 2. Equivalent if-else:
+if (x + 3 == 6) {
+    y = 1;
+    y += 1;
+}
+else {
+    y += 1;
+}
+3.13.3 Given x = 1, a = 3, the third branch executes. Final x = 17.
+int x = 1, a = 3;
+switch (a) {
+    case 1: x += 5; break;
+    case 2: x += 10; break;
+    case 3: x += 16; break;
+    case 4: x += 34; break;
+}
+Flowchart:
+flowchart TD
+ A([Start]) --> B[a = 3, x = 1]
+ B --> C{a}
+ C -- 1 --> D[x += 5]
+ C -- 2 --> E[x += 10]
+ C -- 3 --> F[x += 16]
+ C -- 4 --> G[x += 34]
+ C -- Other --> H([End])
+ D --> H
+ E --> H
+ F --> H
+ G --> H
+3.13.4
+switch (day) {
+    case 0: System.out.println("Sunday"); break;
+    case 1: System.out.println("Monday"); break;
+    case 2: System.out.println("Tuesday"); break;
+    case 3: System.out.println("Wednesday"); break;
+    case 4: System.out.println("Thursday"); break;
+    case 5: System.out.println("Friday"); break;
+    case 6: System.out.println("Saturday"); break;
+    default: System.out.println("Invalid day");
+}
+3.13.5 The original Listing 3.9 was not provided, so its exact rewrite cannot be determined.
+3.14 Conditional Operator
+3.14.1 Input 2 3 6:
+sorted
+3.14.2
+ticketPrice = (ages >= 16) ? 20 : 10;
+3.14.3 (a)
+if (x > 10)
+    score = 3 * scale;
+else
+    score = 4 * scale;
+(b)
+if (income > 10000)
+    tax = income * 0.2;
+else
+    tax = income * 0.17 + 1000;
+(c)
+if (number % 3 == 0)
+    System.out.println(i);
+else
+    System.out.println(j);
+3.14.4
+(Math.random() < 0.5) ? -1 : 1
+3.15 Operator Precedence and Associativity
+3.15.1 Boolean precedence, highest to lowest: 1. ! (NOT) 2. && (AND) 3. || (OR)
+Expression: true || true && false Result: true
+Expression: true && true || false Result: true
+3.15.2 False. Most binary operators are left-associative, but assignment operators and the conditional operator ?: are right-associative.
+3.15.3 (a)
+2 * 2 - 3 > 2 && 4 - 2 > 5
+Result: false
+(b)
+2 * 2 - 3 > 2 || 4 - 2 > 5
+Result: false
+3.15.4 1. (x > 0 && x < 10) and ((x > 0) && (x < 10)): Yes, equivalent. 2. (x > 0 || x < 10) and ((x > 0) || (x < 10)): Yes, equivalent. 3. (x > 0 || x < 10 && y < 0) and (x > 0 || (x < 10 && y < 0)): Yes, equivalent, because && has higher precedence than ||.
